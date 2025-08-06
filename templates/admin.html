@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLDPS - Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .dashboard { max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        input[type="file"] { width: 100%; padding: 8px; }
+        button { padding: 10px 20px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .logout { text-align: right; }
+        .logout a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="logout"><a href="/logout">Logout</a></div>
+        <h1>Admin Dashboard</h1>
+        <h2>Upload Dataset & Retrain Model</h2>
+        <form id="admin-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="dataset">Upload CSV Dataset</label>
+                <input type="file" id="dataset" accept=".csv" required>
+            </div>
+            <button type="submit">Retrain Model</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('admin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('dataset', document.getElementById('dataset').files[0]);
+            fetch('/retrain', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) alert('Model retrained successfully!');
+                else alert('Error retraining model');
+            });
+        });
+    </script>
+</body>
+</html>

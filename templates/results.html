@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLDPS - Prediction Results</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f4; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .results { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+        }
+        h1 { 
+            color: #333; 
+            text-align: center; 
+        }
+        p { 
+            font-size: 18px; 
+            margin: 15px 0; 
+            padding: 10px; 
+            background: #f9f9f9; 
+            border-radius: 4px; 
+        }
+        .label { 
+            font-weight: bold; 
+            color: #007bff; 
+        }
+        .back { 
+            text-align: center; 
+            margin-top: 20px; 
+        }
+        .back a { 
+            color: #007bff; 
+            text-decoration: none; 
+            font-size: 16px; 
+        }
+        .back a:hover { 
+            text-decoration: underline; 
+        }
+    </style>
+</head>
+<body>
+    <div class="results">
+        <h1>Prediction Results</h1>
+        <p><span class="label">Remaining Lifespan:</span> <span id="lifespan">Loading...</span> months</p>
+        <p><span class="label">Predicted Defective Part:</span> <span id="defect">Loading...</span></p>
+        <div class="back"><a href="/dashboard">Back to Dashboard</a></div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const lifespan = urlParams.get('lifespan');
+        const defect = urlParams.get('defect');
+
+        if (lifespan) {
+            document.getElementById('lifespan').textContent = parseFloat(lifespan).toFixed(2);
+        } else {
+            document.getElementById('lifespan').textContent = "Not Available";
+        }
+
+
+        if (defect) {
+            document.getElementById('defect').textContent = defect;
+        } else {
+            document.getElementById('defect').textContent = "Not Available";
+        }
+    </script>
+</body>
+</html>

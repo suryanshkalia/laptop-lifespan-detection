@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLDPS - Model Performance History</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f4; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .history { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+        }
+        h1 { 
+            color: #333; 
+            text-align: center; 
+        }
+        .history-entry { 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            background-color: #f9f9f9; 
+            border-radius: 5px; 
+            box-shadow: 0 0 8px rgba(0,0,0,0.1); 
+        }
+        .timestamp { 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #007bff; 
+        }
+        .metrics { 
+            margin-top: 10px; 
+        }
+        .metric { 
+            margin: 5px 0; 
+        }
+        .label { 
+            font-weight: bold; 
+            color: #007bff; 
+        }
+        .back { 
+            text-align: center; 
+            margin-top: 20px; 
+        }
+        .back a { 
+            color: #007bff; 
+            text-decoration: none; 
+            font-size: 16px; 
+        }
+        .back a:hover { 
+            text-decoration: underline; 
+        }
+    </style>
+</head>
+<body>
+    <div class="history">
+        <h1>Model Performance History</h1>
+
+        {% if model_performance_history %}
+            {% for entry in model_performance_history %}
+                <div class="history-entry">
+                    <div class="timestamp">Timestamp: {{ entry.timestamp }}</div>
+                    <div class="metrics">
+                        <div class="metric"><span class="label">Lifespan RMSE:</span> {{ entry.lifespan_rmse }}</div>
+                        <div class="metric"><span class="label">Defect Classification Report:</span></div>
+                        <pre>{{ entry.defect_class_report }}</pre>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No performance history available.</p>
+        {% endif %}
+        
+        <div class="back"><a href="/dashboard">Back to Dashboard</a></div>
+    </div>
+</body>
+</html>

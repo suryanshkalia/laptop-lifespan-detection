@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLDPS - User Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .dashboard { max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .logout { text-align: right; }
+        .logout a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="logout"><a href="/logout">Logout</a></div>
+        <h1>User Dashboard</h1>
+        <h2>Submit Laptop Data</h2>
+        <form id="laptop-form">
+            <div class="form-group">
+                <label for="age">Age (years)</label>
+                <input type="number" id="age" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="battery">Battery Wear Level (%)</label>
+                <input type="number" id="battery" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="cpu">Average CPU Temperature (°C)</label>
+                <input type="number" id="cpu" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="storage">Storage Health (%)</label>
+                <input type="number" id="storage" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="crashes">Number of System Crashes</label>
+                <input type="number" id="crashes" required>
+            </div>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('laptop-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = {
+                age: parseFloat(document.getElementById('age').value),
+                battery_wear_level: parseFloat(document.getElementById('battery').value),
+                avg_cpu_temp: parseFloat(document.getElementById('cpu').value),
+                storage_health: parseFloat(document.getElementById('storage').value),
+                num_system_crashes: parseInt(document.getElementById('crashes').value)
+            };
+            fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                window.location.href = `/results?lifespan=${result.lifespan}&defect=${result.defect}`;
+            });
+        });
+    </script>
+</body>
+</html>
